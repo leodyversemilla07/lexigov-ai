@@ -44,11 +44,9 @@ export function NavLinks({ items }: { items: NavGroup[] }) {
                         : pathname === item.url || pathname?.startsWith(`${item.url}/`);
                 return (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild isActive={isActive} tooltip={item.title}>
-                      <Link href={item.url}>
-                        <item.icon />
-                        <span>{item.title}</span>
-                      </Link>
+                    <SidebarMenuButton render={<Link href={item.url} />} isActive={isActive} tooltip={item.title}>
+                      <item.icon />
+                      <span>{item.title}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 );
