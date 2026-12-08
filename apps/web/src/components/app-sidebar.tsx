@@ -4,8 +4,10 @@ import { Avatar, AvatarFallback, AvatarImage } from '@lexigov/ui/components/avat
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuLinkItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@lexigov/ui/components/dropdown-menu';
@@ -75,33 +77,35 @@ function UserMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type='button'
-          className='flex items-center gap-3 rounded-md px-2 py-2 w-full hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center'
-        >
-          <Avatar className='size-9'>
-            <AvatarImage src={user.image ?? undefined} alt={user.name ?? 'User'} />
-            <AvatarFallback className='text-xs'>{initials}</AvatarFallback>
-          </Avatar>
-          <div className='min-w-0 text-sm group-data-[collapsible=icon]:hidden text-left'>
-            <div className='truncate font-medium text-sidebar-foreground'>{user.name ?? 'User'}</div>
-            <div className='truncate text-xs text-muted-foreground'>{user.email}</div>
-          </div>
-        </button>
+      <DropdownMenuTrigger
+        render={
+          <button
+            type='button'
+            className='flex items-center gap-3 rounded-md px-2 py-2 w-full hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center'
+          />
+        }
+      >
+        <Avatar className='size-9'>
+          <AvatarImage src={user.image ?? undefined} alt={user.name ?? 'User'} />
+          <AvatarFallback className='text-xs'>{initials}</AvatarFallback>
+        </Avatar>
+        <div className='min-w-0 text-sm group-data-[collapsible=icon]:hidden text-left'>
+          <div className='truncate font-medium text-sidebar-foreground'>{user.name ?? 'User'}</div>
+          <div className='truncate text-xs text-muted-foreground'>{user.email}</div>
+        </div>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-56'>
-        <DropdownMenuLabel>
-          {user.name ?? 'User'}
-          <p className='text-xs font-normal text-muted-foreground'>{user.email}</p>
-        </DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>
+            {user.name ?? 'User'}
+            <p className='text-xs font-normal text-muted-foreground'>{user.email}</p>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href='/account'>
-            <User className='size-4 mr-2' />
-            Account
-          </Link>
-        </DropdownMenuItem>
+        <DropdownMenuLinkItem render={<Link href='/account' />}>
+          <User className='size-4 mr-2' />
+          Account
+        </DropdownMenuLinkItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => {

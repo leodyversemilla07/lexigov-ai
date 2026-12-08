@@ -6,7 +6,7 @@ import { Card, CardContent } from '@lexigov/ui/components/card';
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuLinkItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@lexigov/ui/components/dropdown-menu';
@@ -277,37 +277,29 @@ export default function DraftsPage() {
                         </Button>
 
                         <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant='ghost' size='icon' aria-label='More actions'>
-                              <MoreHorizontal className='h-4 w-4' />
-                            </Button>
+                          <DropdownMenuTrigger
+                            render={<Button variant='ghost' size='icon' aria-label='More actions' />}
+                          >
+                            <MoreHorizontal className='h-4 w-4' />
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align='end'>
-                            <DropdownMenuItem asChild>
-                              <Link href={`/compliance?draft=${draft.id}`}>
-                                <Shield className='mr-2 h-4 w-4' />
-                                Check Compliance
-                              </Link>
-                            </DropdownMenuItem>
-                            <DropdownMenuItem asChild>
-                              <Link href={`/export?draft=${draft.id}`}>
-                                <Download className='mr-2 h-4 w-4' />
-                                Export
-                              </Link>
-                            </DropdownMenuItem>
-                            <DropdownMenuItem asChild>
-                              <Link href={`/compare?draft=${draft.id}`}>
-                                <FileCheck className='mr-2 h-4 w-4' />
-                                Compare Versions
-                              </Link>
-                            </DropdownMenuItem>
+                            <DropdownMenuLinkItem render={<Link href={`/compliance?draft=${draft.id}`} />}>
+                              <Shield className='mr-2 h-4 w-4' />
+                              Check Compliance
+                            </DropdownMenuLinkItem>
+                            <DropdownMenuLinkItem render={<Link href={`/export?draft=${draft.id}`} />}>
+                              <Download className='mr-2 h-4 w-4' />
+                              Export
+                            </DropdownMenuLinkItem>
+                            <DropdownMenuLinkItem render={<Link href={`/compare?draft=${draft.id}`} />}>
+                              <FileCheck className='mr-2 h-4 w-4' />
+                              Compare Versions
+                            </DropdownMenuLinkItem>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem asChild>
-                              <Link href={`/templates?draft=${draft.id}`}>
-                                <FileText className='mr-2 h-4 w-4' />
-                                Use Template
-                              </Link>
-                            </DropdownMenuItem>
+                            <DropdownMenuLinkItem render={<Link href={`/templates?draft=${draft.id}`} />}>
+                              <FileText className='mr-2 h-4 w-4' />
+                              Use Template
+                            </DropdownMenuLinkItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </div>
