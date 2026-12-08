@@ -1,14 +1,15 @@
 'use client';
 
+import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 import { cn } from '@lexigov/shared';
-import { Avatar as AvatarPrimitive } from 'radix-ui';
 import type * as React from 'react';
 
 function Avatar({
   className,
   size = 'default',
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Root> & {
+}: AvatarPrimitive.Root.Props & {
+  className?: string;
   size?: 'default' | 'sm' | 'lg';
 }) {
   return (
@@ -24,13 +25,13 @@ function Avatar({
   );
 }
 
-function AvatarImage({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Image>) {
+function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props & { className?: string }) {
   return (
     <AvatarPrimitive.Image data-slot='avatar-image' className={cn('aspect-square size-full', className)} {...props} />
   );
 }
 
-function AvatarFallback({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
+function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props & { className?: string }) {
   return (
     <AvatarPrimitive.Fallback
       data-slot='avatar-fallback'
