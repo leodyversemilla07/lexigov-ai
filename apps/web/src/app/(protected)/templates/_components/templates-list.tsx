@@ -235,17 +235,18 @@ function TemplateCard({
                 Delete
               </Button>
             ) : null}
-            <Button variant='outline' size='sm' asChild>
-              <Link href={`/drafts/new?template=${template.id}`}>
-                Start Draft
-                <ArrowRight className='ml-1 h-3 w-3' />
-              </Link>
+            <Button
+              variant='outline'
+              size='sm'
+              nativeButton={false}
+              render={<Link href={`/drafts/new?template=${template.id}`} />}
+            >
+              Start Draft
+              <ArrowRight className='ml-1 h-3 w-3' />
             </Button>
-            <Button size='sm' asChild>
-              <Link href={`/ai?template=${template.id}`}>
-                <Sparkles className='mr-1 h-3 w-3' />
-                Generate Draft
-              </Link>
+            <Button size='sm' nativeButton={false} render={<Link href={`/ai?template=${template.id}`} />}>
+              <Sparkles className='mr-1 h-3 w-3' />
+              Generate Draft
             </Button>
           </div>
         </div>
@@ -370,11 +371,9 @@ export function TemplatesPageContent() {
           </p>
         </div>
         <div className='flex flex-wrap gap-2'>
-          <Button variant='outline' asChild>
-            <Link href='/drafts/new'>
-              <FilePenLine className='mr-2 h-4 w-4' />
-              Create Custom Draft
-            </Link>
+          <Button variant='outline' nativeButton={false} render={<Link href='/drafts/new' />}>
+            <FilePenLine className='mr-2 h-4 w-4' />
+            Create Custom Draft
           </Button>
           {canManageTemplates && (
             <Button onClick={openCreateDialog}>

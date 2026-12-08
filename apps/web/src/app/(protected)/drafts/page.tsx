@@ -90,17 +90,13 @@ export default function DraftsPage() {
           </p>
         </div>
         <div className='flex gap-2'>
-          <Button variant='outline' asChild>
-            <Link href='/ai'>
-              <Sparkles className='w-4 h-4 mr-2' />
-              AI Generator
-            </Link>
+          <Button variant='outline' nativeButton={false} render={<Link href='/ai' />}>
+            <Sparkles className='w-4 h-4 mr-2' />
+            AI Generator
           </Button>
-          <Button asChild>
-            <Link href='/drafts/new'>
-              <Plus className='w-4 h-4 mr-2' />
-              New Draft
-            </Link>
+          <Button nativeButton={false} render={<Link href='/drafts/new' />}>
+            <Plus className='w-4 h-4 mr-2' />
+            New Draft
           </Button>
         </div>
       </div>
@@ -200,17 +196,13 @@ export default function DraftsPage() {
               </p>
               {!searchQuery && statusFilter === 'ALL' && typeFilter === 'ALL' && (
                 <div className='flex justify-center gap-4'>
-                  <Button asChild>
-                    <Link href='/ai'>
-                      <Sparkles className='w-4 h-4 mr-2' />
-                      Create with AI
-                    </Link>
+                  <Button nativeButton={false} render={<Link href='/ai' />}>
+                    <Sparkles className='w-4 h-4 mr-2' />
+                    Create with AI
                   </Button>
-                  <Button variant='outline' asChild>
-                    <Link href='/drafts/new'>
-                      <Plus className='w-4 h-4 mr-2' />
-                      Create Manually
-                    </Link>
+                  <Button variant='outline' nativeButton={false} render={<Link href='/drafts/new' />}>
+                    <Plus className='w-4 h-4 mr-2' />
+                    Create Manually
                   </Button>
                 </div>
               )}
@@ -256,11 +248,14 @@ export default function DraftsPage() {
                       <Badge className={getStatusColor(draft.status)}>{draft.status}</Badge>
 
                       <div className='flex items-center gap-1'>
-                        <Button variant='ghost' size='sm' asChild>
-                          <Link href={`/drafts/${draft.id}`}>
-                            {draft.canEdit === false ? 'View' : 'Edit'}
-                            <ArrowRight className='ml-1 h-3 w-3' />
-                          </Link>
+                        <Button
+                          variant='ghost'
+                          size='sm'
+                          nativeButton={false}
+                          render={<Link href={`/drafts/${draft.id}`} />}
+                        >
+                          {draft.canEdit === false ? 'View' : 'Edit'}
+                          <ArrowRight className='ml-1 h-3 w-3' />
                         </Button>
 
                         <DropdownMenu>

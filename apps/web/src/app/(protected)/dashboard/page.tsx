@@ -48,11 +48,9 @@ export default function DashboardPage() {
             {organization ? `Active workspace: ${organization.name}` : 'Active workspace: Personal'}
           </p>
         </div>
-        <Button asChild>
-          <Link href='/drafts/new'>
-            <Plus className='w-4 h-4 mr-2' />
-            New Draft
-          </Link>
+        <Button nativeButton={false} render={<Link href='/drafts/new' />}>
+          <Plus className='w-4 h-4 mr-2' />
+          New Draft
         </Button>
       </div>
 
@@ -106,10 +104,8 @@ export default function DashboardPage() {
               <CardTitle>Recent Drafts</CardTitle>
               <CardDescription>Your latest ordinance drafts</CardDescription>
             </div>
-            <Button variant='ghost' size='sm' asChild>
-              <Link href='/drafts'>
-                View All <ArrowRight className='ml-1 h-4 w-4' />
-              </Link>
+            <Button variant='ghost' size='sm' nativeButton={false} render={<Link href='/drafts' />}>
+              View All <ArrowRight className='ml-1 h-4 w-4' />
             </Button>
           </CardHeader>
           <CardContent>
@@ -123,11 +119,9 @@ export default function DashboardPage() {
               <div className='text-center py-8'>
                 <FileText className='w-10 h-10 mx-auto text-muted mb-2' />
                 <p className='text-muted-foreground mb-4'>No drafts yet</p>
-                <Button asChild>
-                  <Link href='/ai'>
-                    <Sparkles className='w-4 h-4 mr-2' />
-                    Create with AI
-                  </Link>
+                <Button nativeButton={false} render={<Link href='/ai' />}>
+                  <Sparkles className='w-4 h-4 mr-2' />
+                  Create with AI
                 </Button>
               </div>
             ) : (
@@ -150,8 +144,13 @@ export default function DashboardPage() {
                     </div>
                     <div className='flex items-center gap-2 shrink-0'>
                       <Badge className={getStatusColor(draft.status)}>{draft.status}</Badge>
-                      <Button variant='ghost' size='sm' asChild>
-                        <Link href={`/drafts/${draft.id}`}>Edit</Link>
+                      <Button
+                        variant='ghost'
+                        size='sm'
+                        nativeButton={false}
+                        render={<Link href={`/drafts/${draft.id}`} />}
+                      >
+                        Edit
                       </Button>
                     </div>
                   </div>
@@ -168,23 +167,32 @@ export default function DashboardPage() {
               <CardDescription>Create and manage ordinance drafts</CardDescription>
             </CardHeader>
             <CardContent className='space-y-2'>
-              <Button asChild className='w-full justify-start' variant='outline'>
-                <Link href='/ai'>
-                  <Sparkles className='w-4 h-4 mr-2' />
-                  Generate with AI
-                </Link>
+              <Button
+                nativeButton={false}
+                render={<Link href='/ai' />}
+                className='w-full justify-start'
+                variant='outline'
+              >
+                <Sparkles className='w-4 h-4 mr-2' />
+                Generate with AI
               </Button>
-              <Button asChild className='w-full justify-start' variant='outline'>
-                <Link href='/templates'>
-                  <LayoutTemplate className='w-4 h-4 mr-2' />
-                  Browse Templates
-                </Link>
+              <Button
+                nativeButton={false}
+                render={<Link href='/templates' />}
+                className='w-full justify-start'
+                variant='outline'
+              >
+                <LayoutTemplate className='w-4 h-4 mr-2' />
+                Browse Templates
               </Button>
-              <Button asChild className='w-full justify-start' variant='outline'>
-                <Link href='/compliance'>
-                  <CheckCircle className='w-4 h-4 mr-2' />
-                  Check Compliance
-                </Link>
+              <Button
+                nativeButton={false}
+                render={<Link href='/compliance' />}
+                className='w-full justify-start'
+                variant='outline'
+              >
+                <CheckCircle className='w-4 h-4 mr-2' />
+                Check Compliance
               </Button>
             </CardContent>
           </Card>

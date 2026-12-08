@@ -17,11 +17,9 @@ export default function NotFoundPage() {
           <CardDescription>The page you&apos;re looking for doesn&apos;t exist or has been moved.</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button asChild>
-            <Link href='/dashboard'>
-              <Home className='mr-2 size-4' />
-              Back to Dashboard
-            </Link>
+          <Button nativeButton={false} render={<Link href='/dashboard' />}>
+            <Home className='mr-2 size-4' />
+            Back to Dashboard
           </Button>
         </CardContent>
       </Card>

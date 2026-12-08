@@ -220,8 +220,8 @@ export function DraftComposerForm({ wrapped = true, submitLabel = 'Create Draft'
       </div>
 
       <div className='flex items-center justify-end gap-4 pt-4'>
-        <Button variant='outline' asChild>
-          <Link href='/drafts'>Cancel</Link>
+        <Button variant='outline' nativeButton={false} render={<Link href='/drafts' />}>
+          Cancel
         </Button>
         <Button type='submit' disabled={isSubmitting || isScopeLoading}>
           {isSubmitting ? 'Creating...' : submitLabel}

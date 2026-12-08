@@ -15,17 +15,17 @@ export function HomeNavActions() {
     <AuthAwareActions
       signedOut={
         <>
-          <Button variant='ghost' asChild>
-            <Link href='/sign-in'>Sign In</Link>
+          <Button variant='ghost' nativeButton={false} render={<Link href='/sign-in' />}>
+            Sign In
           </Button>
-          <Button asChild>
-            <Link href='/sign-up'>Get Started</Link>
+          <Button nativeButton={false} render={<Link href='/sign-up' />}>
+            Get Started
           </Button>
         </>
       }
       signedIn={
-        <Button asChild>
-          <Link href='/dashboard'>Dashboard</Link>
+        <Button nativeButton={false} render={<Link href='/dashboard' />}>
+          Dashboard
         </Button>
       }
     />
@@ -37,23 +37,19 @@ export function HomeHeroActions() {
     <AuthAwareActions
       signedOut={
         <>
-          <Button size='lg' asChild>
-            <Link href='/sign-up'>
-              Start Drafting
-              <ArrowRight className='w-5 h-5 ml-2' />
-            </Link>
+          <Button size='lg' nativeButton={false} render={<Link href='/sign-up' />}>
+            Start Drafting
+            <ArrowRight className='w-5 h-5 ml-2' />
           </Button>
-          <Button size='lg' variant='outline' asChild>
-            <Link href='/sign-in'>Sign In</Link>
+          <Button size='lg' variant='outline' nativeButton={false} render={<Link href='/sign-in' />}>
+            Sign In
           </Button>
         </>
       }
       signedIn={
-        <Button size='lg' asChild>
-          <Link href='/dashboard'>
-            Go to Dashboard
-            <ArrowRight className='w-5 h-5 ml-2' />
-          </Link>
+        <Button size='lg' nativeButton={false} render={<Link href='/dashboard' />}>
+          Go to Dashboard
+          <ArrowRight className='w-5 h-5 ml-2' />
         </Button>
       }
     />
@@ -64,19 +60,15 @@ export function HomeCtaActions() {
   return (
     <AuthAwareActions
       signedOut={
-        <Button size='lg' variant='secondary' asChild>
-          <Link href='/sign-up'>
-            Get Started Free
-            <ArrowRight className='w-5 h-5 ml-2' />
-          </Link>
+        <Button size='lg' variant='secondary' nativeButton={false} render={<Link href='/sign-up' />}>
+          Get Started Free
+          <ArrowRight className='w-5 h-5 ml-2' />
         </Button>
       }
       signedIn={
-        <Button size='lg' variant='secondary' asChild>
-          <Link href='/dashboard'>
-            Go to Dashboard
-            <ArrowRight className='w-5 h-5 ml-2' />
-          </Link>
+        <Button size='lg' variant='secondary' nativeButton={false} render={<Link href='/dashboard' />}>
+          Go to Dashboard
+          <ArrowRight className='w-5 h-5 ml-2' />
         </Button>
       }
     />

@@ -531,11 +531,15 @@ export function ExportPageContent() {
                   <Badge variant='secondary'>{selectedDraft.status}</Badge>
                 </div>
                 <div className='pt-2'>
-                  <Button variant='outline' size='sm' className='w-full' asChild>
-                    <Link href={`/drafts/${selectedDraft.id}`}>
-                      View Draft
-                      <ChevronRight className='ml-1 h-4 w-4' />
-                    </Link>
+                  <Button
+                    variant='outline'
+                    size='sm'
+                    className='w-full'
+                    nativeButton={false}
+                    render={<Link href={`/drafts/${selectedDraft.id}`} />}
+                  >
+                    View Draft
+                    <ChevronRight className='ml-1 h-4 w-4' />
                   </Button>
                 </div>
               </CardContent>

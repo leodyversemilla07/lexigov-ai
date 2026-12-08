@@ -23,8 +23,8 @@ export default function VerifyOrdinancePage() {
             Contact the issuing LGU or Secretary to the Sanggunian and request the official record before relying on a
             document. LexiGov exports are working drafts that require authorized review.
           </p>
-          <Button variant='outline' asChild>
-            <Link href='/'>Return to LexiGov</Link>
+          <Button variant='outline' nativeButton={false} render={<Link href='/' />}>
+            Return to LexiGov
           </Button>
         </CardContent>
       </Card>

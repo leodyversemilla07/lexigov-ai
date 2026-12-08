@@ -93,17 +93,19 @@ export function Header() {
 
       <div className='flex items-center gap-3'>
         <OrganizationSwitcher />
-        <Button variant='outline' size='sm' className='hidden lg:inline-flex' asChild>
-          <Link href='/templates'>
-            <FolderOpenDot className='mr-2 h-4 w-4' />
-            Templates
-          </Link>
+        <Button
+          variant='outline'
+          size='sm'
+          className='hidden lg:inline-flex'
+          nativeButton={false}
+          render={<Link href='/templates' />}
+        >
+          <FolderOpenDot className='mr-2 h-4 w-4' />
+          Templates
         </Button>
-        <Button size='sm' className='hidden lg:inline-flex' asChild>
-          <Link href='/ai'>
-            <Sparkles className='mr-2 h-4 w-4' />
-            AI Draft
-          </Link>
+        <Button size='sm' className='hidden lg:inline-flex' nativeButton={false} render={<Link href='/ai' />}>
+          <Sparkles className='mr-2 h-4 w-4' />
+          AI Draft
         </Button>
       </div>
     </header>

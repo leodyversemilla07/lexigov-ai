@@ -299,11 +299,14 @@ function ComparePageContent() {
                       Removed lines are highlighted on the left. Added lines are highlighted on the right.
                     </CardDescription>
                   </div>
-                  <Button variant='outline' size='sm' asChild>
-                    <Link href={`/drafts/${selectedDraftId}`}>
-                      <ArrowLeftRight className='mr-2 h-4 w-4' />
-                      Open Draft
-                    </Link>
+                  <Button
+                    variant='outline'
+                    size='sm'
+                    nativeButton={false}
+                    render={<Link href={`/drafts/${selectedDraftId}`} />}
+                  >
+                    <ArrowLeftRight className='mr-2 h-4 w-4' />
+                    Open Draft
                   </Button>
                 </CardHeader>
                 <CardContent>

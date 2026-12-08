@@ -143,8 +143,14 @@ export function CompliancePageContent() {
                 <div className='text-center py-4'>
                   <FileText className='h-8 w-8 mx-auto text-muted mb-2' />
                   <p className='text-sm text-muted-foreground'>No drafts found</p>
-                  <Button variant='outline' size='sm' className='mt-2' asChild>
-                    <Link href='/drafts/new'>Create Draft</Link>
+                  <Button
+                    variant='outline'
+                    size='sm'
+                    className='mt-2'
+                    nativeButton={false}
+                    render={<Link href='/drafts/new' />}
+                  >
+                    Create Draft
                   </Button>
                 </div>
               ) : (

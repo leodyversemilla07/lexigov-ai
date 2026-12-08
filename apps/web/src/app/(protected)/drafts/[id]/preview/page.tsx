@@ -162,18 +162,22 @@ export default function DraftPreviewPage() {
     return (
       <div className='space-y-6'>
         <div className='flex items-center gap-4'>
-          <Button variant='ghost' size='icon' asChild aria-label='Back to drafts'>
-            <Link href='/drafts'>
-              <ArrowLeft className='h-4 w-4' />
-            </Link>
+          <Button
+            variant='ghost'
+            size='icon'
+            nativeButton={false}
+            render={<Link href='/drafts' />}
+            aria-label='Back to drafts'
+          >
+            <ArrowLeft className='h-4 w-4' />
           </Button>
           <h1 className='text-3xl font-bold tracking-tight'>Draft Not Found</h1>
         </div>
         <Card>
           <CardContent className='py-12 text-center'>
             <p className='text-muted-foreground'>This draft does not exist or you do not have access.</p>
-            <Button className='mt-4' asChild>
-              <Link href='/drafts'>Back to Drafts</Link>
+            <Button className='mt-4' nativeButton={false} render={<Link href='/drafts' />}>
+              Back to Drafts
             </Button>
           </CardContent>
         </Card>
@@ -192,11 +196,15 @@ export default function DraftPreviewPage() {
       <div className='flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between'>
         <div className='space-y-3'>
           <div className='flex flex-wrap items-center gap-2'>
-            <Button variant='ghost' size='sm' className='-ml-3' asChild>
-              <Link href={`/drafts/${draftId}`}>
-                <ArrowLeft className='mr-2 h-4 w-4' />
-                Back to editor
-              </Link>
+            <Button
+              variant='ghost'
+              size='sm'
+              className='-ml-3'
+              nativeButton={false}
+              render={<Link href={`/drafts/${draftId}`} />}
+            >
+              <ArrowLeft className='mr-2 h-4 w-4' />
+              Back to editor
             </Button>
             <Badge className={cn('border px-3 py-1', statusClasses[draft.status] ?? statusClasses.DRAFT)}>
               {draft.status}
@@ -211,17 +219,13 @@ export default function DraftPreviewPage() {
         </div>
 
         <div className='flex flex-wrap items-center gap-2'>
-          <Button variant='outline' asChild>
-            <Link href={`/export?draft=${draftId}`}>
-              <Download className='mr-2 h-4 w-4' />
-              Export
-            </Link>
+          <Button variant='outline' nativeButton={false} render={<Link href={`/export?draft=${draftId}`} />}>
+            <Download className='mr-2 h-4 w-4' />
+            Export
           </Button>
-          <Button variant='outline' asChild>
-            <Link href={`/drafts/${draftId}`}>
-              <FileText className='mr-2 h-4 w-4' />
-              Edit Draft
-            </Link>
+          <Button variant='outline' nativeButton={false} render={<Link href={`/drafts/${draftId}`} />}>
+            <FileText className='mr-2 h-4 w-4' />
+            Edit Draft
           </Button>
         </div>
       </div>
