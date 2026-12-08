@@ -33,6 +33,10 @@ export function OrganizationSwitcher() {
 
   return (
     <Select
+      items={[
+        { value: PERSONAL_WORKSPACE, label: 'Personal workspace' },
+        ...(organizations ?? []).map((item) => ({ value: item.id, label: item.name })),
+      ]}
       value={organization?.id ?? PERSONAL_WORKSPACE}
       onValueChange={handleChange}
       disabled={isLoading || isListLoading || isSwitching}

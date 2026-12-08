@@ -28,6 +28,29 @@ import {
 } from '@/lib/export/official-document-export';
 import type { Draft } from './types';
 
+const paperSizeOptions = [
+  { value: 'A4', label: 'A4 (210 × 297 mm)' },
+  { value: 'LEGAL', label: 'Legal / Long Bond (8.5 × 13 in)' },
+  { value: 'LETTER', label: 'Letter / Short Bond (8.5 × 11 in)' },
+];
+
+const fontFamilyOptions = [
+  { value: 'Book Antiqua', label: 'Book Antiqua (Serif)' },
+  { value: 'Times New Roman', label: 'Times New Roman (Serif)' },
+  { value: 'Arial', label: 'Arial (Modern Clean Sans)' },
+];
+
+const lineSpacingOptions = [
+  { value: '1.15', label: '1.15 (Standard)' },
+  { value: '1.5', label: '1.5 (Plenary Reading)' },
+  { value: '2', label: '2.0 (Double Spaced)' },
+];
+
+const sessionTypeOptions = [
+  { value: 'REGULAR', label: 'Regular Session' },
+  { value: 'SPECIAL', label: 'Special Session' },
+];
+
 type OfficialExportModalProps = {
   isOpen: boolean;
   onClose: () => void;
@@ -176,6 +199,7 @@ export function OfficialExportModal({ isOpen, onClose, draft, content, milestone
                   <div className='space-y-1.5'>
                     <Label className='text-xs'>Paper Standard</Label>
                     <Select
+                      items={paperSizeOptions}
                       value={config.paperSize}
                       onValueChange={(val) => setConfig((prev) => ({ ...prev, paperSize: val as PaperSize }))}
                     >
@@ -183,15 +207,11 @@ export function OfficialExportModal({ isOpen, onClose, draft, content, milestone
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value='A4' className='text-xs'>
-                          A4 (210 × 297 mm)
-                        </SelectItem>
-                        <SelectItem value='LEGAL' className='text-xs'>
-                          Legal / Long Bond (8.5 × 13 in)
-                        </SelectItem>
-                        <SelectItem value='LETTER' className='text-xs'>
-                          Letter / Short Bond (8.5 × 11 in)
-                        </SelectItem>
+                        {paperSizeOptions.map(({ value, label }) => (
+                          <SelectItem key={value} value={value} className='text-xs'>
+                            {label}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
@@ -199,6 +219,7 @@ export function OfficialExportModal({ isOpen, onClose, draft, content, milestone
                   <div className='space-y-1.5'>
                     <Label className='text-xs'>Document Font</Label>
                     <Select
+                      items={fontFamilyOptions}
                       value={config.fontFamily}
                       onValueChange={(val) => setConfig((prev) => ({ ...prev, fontFamily: val as FontFamily }))}
                     >
@@ -206,15 +227,11 @@ export function OfficialExportModal({ isOpen, onClose, draft, content, milestone
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value='Book Antiqua' className='text-xs'>
-                          Book Antiqua (Serif)
-                        </SelectItem>
-                        <SelectItem value='Times New Roman' className='text-xs'>
-                          Times New Roman (Serif)
-                        </SelectItem>
-                        <SelectItem value='Arial' className='text-xs'>
-                          Arial (Modern Clean Sans)
-                        </SelectItem>
+                        {fontFamilyOptions.map(({ value, label }) => (
+                          <SelectItem key={value} value={value} className='text-xs'>
+                            {label}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
@@ -236,6 +253,7 @@ export function OfficialExportModal({ isOpen, onClose, draft, content, milestone
                     <div className='space-y-1.5'>
                       <Label className='text-xs'>Line Spacing</Label>
                       <Select
+                        items={lineSpacingOptions}
                         value={config.lineSpacing.toString()}
                         onValueChange={(val) =>
                           setConfig((prev) => ({ ...prev, lineSpacing: parseFloat(val) as LineSpacing }))
@@ -245,15 +263,11 @@ export function OfficialExportModal({ isOpen, onClose, draft, content, milestone
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value='1.15' className='text-xs'>
-                            1.15 (Standard)
-                          </SelectItem>
-                          <SelectItem value='1.5' className='text-xs'>
-                            1.5 (Plenary Reading)
-                          </SelectItem>
-                          <SelectItem value='2' className='text-xs'>
-                            2.0 (Double Spaced)
-                          </SelectItem>
+                          {lineSpacingOptions.map(({ value, label }) => (
+                            <SelectItem key={value} value={value} className='text-xs'>
+                              {label}
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </div>
@@ -300,6 +314,7 @@ export function OfficialExportModal({ isOpen, onClose, draft, content, milestone
                   <div className='space-y-1.5'>
                     <Label className='text-xs'>Session Type</Label>
                     <Select
+                      items={sessionTypeOptions}
                       value={config.sessionDetails?.sessionType || 'REGULAR'}
                       onValueChange={(val) =>
                         setConfig((prev) => ({
@@ -317,12 +332,11 @@ export function OfficialExportModal({ isOpen, onClose, draft, content, milestone
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value='REGULAR' className='text-xs'>
-                          Regular Session
-                        </SelectItem>
-                        <SelectItem value='SPECIAL' className='text-xs'>
-                          Special Session
-                        </SelectItem>
+                        {sessionTypeOptions.map(({ value, label }) => (
+                          <SelectItem key={value} value={value} className='text-xs'>
+                            {label}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>

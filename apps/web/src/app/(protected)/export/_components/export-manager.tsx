@@ -481,6 +481,7 @@ export function ExportPageContent() {
                 </div>
               ) : (
                 <Select
+                  items={drafts.map((draft) => ({ value: draft.id, label: draft.title }))}
                   value={selectedDraftId}
                   onValueChange={(value) => {
                     setSelectedDraftId(value);
@@ -556,7 +557,14 @@ export function ExportPageContent() {
                 {versionHistory === undefined ? (
                   <Skeleton className='h-10' />
                 ) : (
-                  <Select value={resolvedVersionId} onValueChange={setSelectedVersionId}>
+                  <Select
+                    items={(versionHistory ?? []).map((version) => ({
+                      value: version.id,
+                      label: `v${version.version}${version.isCurrent ? ' (Current)' : ''}`,
+                    }))}
+                    value={resolvedVersionId}
+                    onValueChange={setSelectedVersionId}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder='Select a version' />
                     </SelectTrigger>

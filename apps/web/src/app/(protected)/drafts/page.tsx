@@ -35,6 +35,22 @@ import { useApiQuery } from '@/lib/api-hooks';
 import { useSession } from '@/lib/auth-client';
 import type { ApiDraft, PaginatedResponse } from '@/types';
 
+const draftStatusFilters = [
+  { value: 'ALL', label: 'All Status' },
+  { value: 'DRAFT', label: 'Draft' },
+  { value: 'REVIEW', label: 'Review' },
+  { value: 'FINAL', label: 'Final' },
+  { value: 'ARCHIVED', label: 'Archived' },
+];
+
+const draftTypeFilters = [
+  { value: 'ALL', label: 'All Types' },
+  { value: 'ORDINANCE', label: 'Ordinance' },
+  { value: 'RESOLUTION', label: 'Resolution' },
+  { value: 'MEMORANDUM', label: 'Memorandum' },
+  { value: 'POLICY', label: 'Policy' },
+];
+
 const PAGE_SIZE = 20;
 
 export default function DraftsPage() {
@@ -135,6 +151,7 @@ export default function DraftsPage() {
           <div className='flex items-center gap-2'>
             <Filter className='w-4 h-4 text-muted-foreground' />
             <Select
+              items={draftStatusFilters}
               value={statusFilter}
               onValueChange={(v) => {
                 setStatusFilter(v);
@@ -145,14 +162,15 @@ export default function DraftsPage() {
                 <SelectValue placeholder='All Status' />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value='ALL'>All Status</SelectItem>
-                <SelectItem value='DRAFT'>Draft</SelectItem>
-                <SelectItem value='REVIEW'>Review</SelectItem>
-                <SelectItem value='FINAL'>Final</SelectItem>
-                <SelectItem value='ARCHIVED'>Archived</SelectItem>
+                {draftStatusFilters.map(({ value, label }) => (
+                  <SelectItem key={value} value={value}>
+                    {label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
             <Select
+              items={draftTypeFilters}
               value={typeFilter}
               onValueChange={(v) => {
                 setTypeFilter(v);
@@ -163,11 +181,11 @@ export default function DraftsPage() {
                 <SelectValue placeholder='All Types' />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value='ALL'>All Types</SelectItem>
-                <SelectItem value='ORDINANCE'>Ordinance</SelectItem>
-                <SelectItem value='RESOLUTION'>Resolution</SelectItem>
-                <SelectItem value='MEMORANDUM'>Memorandum</SelectItem>
-                <SelectItem value='POLICY'>Policy</SelectItem>
+                {draftTypeFilters.map(({ value, label }) => (
+                  <SelectItem key={value} value={value}>
+                    {label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>

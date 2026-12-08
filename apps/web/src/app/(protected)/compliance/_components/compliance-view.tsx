@@ -154,7 +154,11 @@ export function CompliancePageContent() {
                   </Button>
                 </div>
               ) : (
-                <Select value={selectedDraftId} onValueChange={setSelectedDraftId}>
+                <Select
+                  items={drafts.map((draft) => ({ value: draft.id, label: draft.title }))}
+                  value={selectedDraftId}
+                  onValueChange={setSelectedDraftId}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder='Select a draft' />
                   </SelectTrigger>

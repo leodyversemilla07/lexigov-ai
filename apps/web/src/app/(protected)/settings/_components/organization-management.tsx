@@ -196,7 +196,11 @@ export function OrganizationManagement({ organization, onOrganizationChanged }: 
               value={inviteEmail}
               onChange={(event) => setInviteEmail(event.target.value)}
             />
-            <Select value={inviteRole} onValueChange={(value) => setInviteRole(value as AssignableOrganizationRole)}>
+            <Select
+              items={assignableOrganizationRoles}
+              value={inviteRole}
+              onValueChange={(value) => setInviteRole(value as AssignableOrganizationRole)}
+            >
               <SelectTrigger aria-label='Invitation role'>
                 <SelectValue />
               </SelectTrigger>
@@ -235,6 +239,7 @@ export function OrganizationManagement({ organization, onOrganizationChanged }: 
               <div className='flex items-center gap-2'>
                 {canManage && !protectedMember ? (
                   <Select
+                    items={[{ value: 'admin', label: 'LGU administrator' }, ...assignableOrganizationRoles]}
                     value={member.role}
                     onValueChange={(value) => void updateRole(member.id, value as AssignableOrganizationRole)}
                   >

@@ -394,7 +394,7 @@ export function AIPageContent() {
                       control={control}
                       name='documentType'
                       render={({ field }) => (
-                        <Select value={field.value} onValueChange={field.onChange}>
+                        <Select items={documentTypes} value={field.value} onValueChange={field.onChange}>
                           <SelectTrigger className='w-full'>
                             <SelectValue />
                           </SelectTrigger>
@@ -419,7 +419,7 @@ export function AIPageContent() {
                       control={control}
                       name='jurisdiction'
                       render={({ field }) => (
-                        <Select value={field.value} onValueChange={field.onChange}>
+                        <Select items={jurisdictions} value={field.value} onValueChange={field.onChange}>
                           <SelectTrigger className='w-full'>
                             <SelectValue />
                           </SelectTrigger>

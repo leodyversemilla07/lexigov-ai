@@ -30,7 +30,12 @@ export function WorkflowPanel({ draft, status, onStatusChange, readOnly = false 
               {status}
             </Badge>
           </div>
-          <Select value={status} onValueChange={(value) => onStatusChange(value as DocumentStatus)} disabled={readOnly}>
+          <Select
+            items={STATUS_OPTIONS}
+            value={status}
+            onValueChange={(value) => onStatusChange(value as DocumentStatus)}
+            disabled={readOnly}
+          >
             <SelectTrigger id='draft-status' data-testid='workflow.panel.status-select' className='h-11 w-full'>
               <SelectValue />
             </SelectTrigger>

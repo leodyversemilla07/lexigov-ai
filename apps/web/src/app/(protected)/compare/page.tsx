@@ -95,6 +95,7 @@ function ComparePageContent() {
                 </div>
               ) : (
                 <Select
+                  items={draftOptions.map((draft) => ({ value: draft.id, label: draft.title }))}
                   value={selectedDraftId}
                   onValueChange={(value) => {
                     setSelectedDraftId(value);
@@ -126,7 +127,14 @@ function ComparePageContent() {
               <CardContent className='space-y-4'>
                 <div className='space-y-2'>
                   <div className='text-sm font-medium'>Left side</div>
-                  <Select value={resolvedLeftVersionId} onValueChange={setLeftVersionId}>
+                  <Select
+                    items={versionOptions.map((version) => ({
+                      value: version.id,
+                      label: `v${version.version}${version.isCurrent ? ' (Current)' : ''}`,
+                    }))}
+                    value={resolvedLeftVersionId}
+                    onValueChange={setLeftVersionId}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder='Select version A' />
                     </SelectTrigger>
@@ -141,7 +149,14 @@ function ComparePageContent() {
                 </div>
                 <div className='space-y-2'>
                   <div className='text-sm font-medium'>Right side</div>
-                  <Select value={resolvedRightVersionId} onValueChange={setRightVersionId}>
+                  <Select
+                    items={versionOptions.map((version) => ({
+                      value: version.id,
+                      label: `v${version.version}${version.isCurrent ? ' (Current)' : ''}`,
+                    }))}
+                    value={resolvedRightVersionId}
+                    onValueChange={setRightVersionId}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder='Select version B' />
                     </SelectTrigger>

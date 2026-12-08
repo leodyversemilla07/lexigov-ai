@@ -20,6 +20,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { AlertCircle, Clock, FileCheck, Landmark, Send, ShieldCheck, Vote } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
+const lceActionOptions = [
+  { value: 'PENDING', label: 'Pending' },
+  { value: 'APPROVED', label: 'Approval/signature recorded' },
+  { value: 'VETOED', label: 'Veto recorded' },
+];
+
 type LegislativeTrackerPanelProps = {
   jurisdiction: string;
   documentType?: string;
@@ -249,6 +255,7 @@ export function LegislativeTrackerPanel({
             Record next milestone
           </Label>
           <Select
+            items={stages.map((stage) => ({ value: stage.stage, label: `${stage.stepNumber}. ${stage.label}` }))}
             value={milestones.currentStage}
             onValueChange={(value) => handleStageChange(value as LegislativeStage)}
             disabled={readOnly}
@@ -418,6 +425,7 @@ export function LegislativeTrackerPanel({
                     <div>
                       <Label className='text-[10px] text-muted-foreground'>Recorded action</Label>
                       <Select
+                        items={lceActionOptions}
                         value={milestones.lceAction || 'PENDING'}
                         onValueChange={(value) => handleFieldChange('lceAction', value)}
                         disabled={readOnly}
@@ -426,15 +434,11 @@ export function LegislativeTrackerPanel({
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value='PENDING' className='text-xs'>
-                            Pending
-                          </SelectItem>
-                          <SelectItem value='APPROVED' className='text-xs'>
-                            Approval/signature recorded
-                          </SelectItem>
-                          <SelectItem value='VETOED' className='text-xs'>
-                            Veto recorded
-                          </SelectItem>
+                          {lceActionOptions.map(({ value, label }) => (
+                            <SelectItem key={value} value={value} className='text-xs'>
+                              {label}
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </div>

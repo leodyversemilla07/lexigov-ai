@@ -429,6 +429,17 @@ export function TemplatesPageContent() {
             />
           </div>
           <Select
+            items={[
+              { value: 'ALL', label: 'All Categories' },
+              ...categories.map((category) => ({
+                value: category,
+                label: (
+                  <>
+                    {getCategoryIcon(category)} {category}
+                  </>
+                ),
+              })),
+            ]}
             value={categoryFilter}
             onValueChange={(v) => {
               setCategoryFilter(v);
@@ -613,7 +624,18 @@ export function TemplatesPageContent() {
                       control={control}
                       name='category'
                       render={({ field }) => (
-                        <Select value={field.value} onValueChange={field.onChange}>
+                        <Select
+                          items={templateCategories.map((category) => ({
+                            value: category,
+                            label: (
+                              <>
+                                {getCategoryIcon(category)} {category}
+                              </>
+                            ),
+                          }))}
+                          value={field.value}
+                          onValueChange={field.onChange}
+                        >
                           <SelectTrigger>
                             <SelectValue />
                           </SelectTrigger>
