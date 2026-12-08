@@ -19,7 +19,7 @@ LexiGov AI streamlines the ordinance creation process by combining Azure OpenAI 
 | Auth | [Better Auth](https://better-auth.com) |
 | Database / Backend | [NestJS](https://nestjs.com) + [PostgreSQL](https://postgresql.org) |
 | AI | [Azure OpenAI](https://learn.microsoft.com/azure/ai-services/openai/overview) via `openai` |
-| UI Components | [shadcn/ui](https://ui.shadcn.com) + [Radix UI](https://radix-ui.com) |
+| UI Components | [shadcn/ui](https://ui.shadcn.com) + [Base UI](https://base-ui.com) |
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) |
 | Forms | React Hook Form + Zod |
 | Fonts | [Geist](https://vercel.com/font) (local, via `geist` npm package) |
