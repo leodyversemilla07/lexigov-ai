@@ -1,10 +1,9 @@
 'use client';
 
+import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 import { cn } from '@lexigov/shared';
-import { ScrollArea as ScrollAreaPrimitive } from 'radix-ui';
-import type * as React from 'react';
 
-function ScrollArea({ className, children, ...props }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>) {
+function ScrollArea({ className, children, ...props }: ScrollAreaPrimitive.Root.Props & { className?: string }) {
   return (
     <ScrollAreaPrimitive.Root data-slot='scroll-area' className={cn('relative', className)} {...props}>
       <ScrollAreaPrimitive.Viewport
@@ -23,9 +22,9 @@ function ScrollBar({
   className,
   orientation = 'vertical',
   ...props
-}: React.ComponentProps<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>) {
+}: ScrollAreaPrimitive.Scrollbar.Props & { className?: string }) {
   return (
-    <ScrollAreaPrimitive.ScrollAreaScrollbar
+    <ScrollAreaPrimitive.Scrollbar
       data-slot='scroll-area-scrollbar'
       orientation={orientation}
       className={cn(
@@ -36,11 +35,8 @@ function ScrollBar({
       )}
       {...props}
     >
-      <ScrollAreaPrimitive.ScrollAreaThumb
-        data-slot='scroll-area-thumb'
-        className='bg-border relative flex-1 rounded-full'
-      />
-    </ScrollAreaPrimitive.ScrollAreaScrollbar>
+      <ScrollAreaPrimitive.Thumb data-slot='scroll-area-thumb' className='bg-border relative flex-1 rounded-full' />
+    </ScrollAreaPrimitive.Scrollbar>
   );
 }
 
