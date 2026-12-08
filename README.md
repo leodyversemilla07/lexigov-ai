@@ -93,6 +93,17 @@ tests/                        # Test files
 - **Shared components**: App-wide components in `src/components/`
 - **Centralized types**: All type exports available from `src/types/index.ts`
 
+### Adding UI components
+
+Both [`apps/web`](apps/web/components.json) and [`packages/ui`](packages/ui/components.json) use shadcn's `base-nova` configuration. The CLI routes shared components to [`packages/ui/src/components`](packages/ui/src/components). Run it from `apps/web` and preview changes before adding a component:
+
+```bash
+cd apps/web
+pnpm dlx shadcn@latest add accordion --dry-run
+```
+
+Review the [Base UI docs](https://ui.shadcn.com/docs/components/base/accordion) and the preview before applying it. Use `--diff` to compare an upstream component with an existing wrapper instead of overwriting local customizations.
+
 ---
 
 ## Getting Started
