@@ -78,8 +78,8 @@ export function Header() {
                     {item.isCurrent ? (
                       <BreadcrumbPage className='text-xs'>{item.label}</BreadcrumbPage>
                     ) : (
-                      <BreadcrumbLink asChild className='text-xs'>
-                        <Link href={item.href}>{item.label}</Link>
+                      <BreadcrumbLink render={<Link href={item.href} />} className='text-xs'>
+                        {item.label}
                       </BreadcrumbLink>
                     )}
                   </BreadcrumbItem>
