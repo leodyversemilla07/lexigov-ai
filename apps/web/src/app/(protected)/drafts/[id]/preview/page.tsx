@@ -2,12 +2,11 @@
 
 import { cn, extractDraftBody, extractDraftSections, normalizeDraftContent } from '@lexigov/shared';
 import { Badge } from '@lexigov/ui/components/badge';
-import { Button } from '@lexigov/ui/components/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@lexigov/ui/components/card';
 import { Skeleton } from '@lexigov/ui/components/skeleton';
 import { ArrowLeft, Download, FileText } from 'lucide-react';
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { ButtonLink } from '@/components/ButtonLink';
 import { useApiQuery } from '@/lib/api-hooks';
 
 const statusClasses: Record<string, string> = {
@@ -162,23 +161,17 @@ export default function DraftPreviewPage() {
     return (
       <div className='space-y-6'>
         <div className='flex items-center gap-4'>
-          <Button
-            variant='ghost'
-            size='icon'
-            nativeButton={false}
-            render={<Link href='/drafts' />}
-            aria-label='Back to drafts'
-          >
+          <ButtonLink variant='ghost' size='icon' aria-label='Back to drafts' href='/drafts'>
             <ArrowLeft className='h-4 w-4' />
-          </Button>
+          </ButtonLink>
           <h1 className='text-3xl font-bold tracking-tight'>Draft Not Found</h1>
         </div>
         <Card>
           <CardContent className='py-12 text-center'>
             <p className='text-muted-foreground'>This draft does not exist or you do not have access.</p>
-            <Button className='mt-4' nativeButton={false} render={<Link href='/drafts' />}>
+            <ButtonLink className='mt-4' href='/drafts'>
               Back to Drafts
-            </Button>
+            </ButtonLink>
           </CardContent>
         </Card>
       </div>
@@ -196,16 +189,10 @@ export default function DraftPreviewPage() {
       <div className='flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between'>
         <div className='space-y-3'>
           <div className='flex flex-wrap items-center gap-2'>
-            <Button
-              variant='ghost'
-              size='sm'
-              className='-ml-3'
-              nativeButton={false}
-              render={<Link href={`/drafts/${draftId}`} />}
-            >
+            <ButtonLink variant='ghost' size='sm' className='-ml-3' href={`/drafts/${draftId}`}>
               <ArrowLeft className='mr-2 h-4 w-4' />
               Back to editor
-            </Button>
+            </ButtonLink>
             <Badge className={cn('border px-3 py-1', statusClasses[draft.status] ?? statusClasses.DRAFT)}>
               {draft.status}
             </Badge>
@@ -219,14 +206,14 @@ export default function DraftPreviewPage() {
         </div>
 
         <div className='flex flex-wrap items-center gap-2'>
-          <Button variant='outline' nativeButton={false} render={<Link href={`/export?draft=${draftId}`} />}>
+          <ButtonLink variant='outline' href={`/export?draft=${draftId}`}>
             <Download className='mr-2 h-4 w-4' />
             Export
-          </Button>
-          <Button variant='outline' nativeButton={false} render={<Link href={`/drafts/${draftId}`} />}>
+          </ButtonLink>
+          <ButtonLink variant='outline' href={`/drafts/${draftId}`}>
             <FileText className='mr-2 h-4 w-4' />
             Edit Draft
-          </Button>
+          </ButtonLink>
         </div>
       </div>
 

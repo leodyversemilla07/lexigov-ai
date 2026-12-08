@@ -43,10 +43,10 @@ import {
   Trash2,
   Users,
 } from 'lucide-react';
-import Link from 'next/link';
 import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { toast } from 'sonner';
+import { ButtonLink } from '@/components/ButtonLink';
 import { Pagination } from '@/components/pagination';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useZodForm } from '@/hooks/use-zod-form';
@@ -235,19 +235,14 @@ function TemplateCard({
                 Delete
               </Button>
             ) : null}
-            <Button
-              variant='outline'
-              size='sm'
-              nativeButton={false}
-              render={<Link href={`/drafts/new?template=${template.id}`} />}
-            >
+            <ButtonLink variant='outline' size='sm' href={`/drafts/new?template=${template.id}`}>
               Start Draft
               <ArrowRight className='ml-1 h-3 w-3' />
-            </Button>
-            <Button size='sm' nativeButton={false} render={<Link href={`/ai?template=${template.id}`} />}>
+            </ButtonLink>
+            <ButtonLink size='sm' href={`/ai?template=${template.id}`}>
               <Sparkles className='mr-1 h-3 w-3' />
               Generate Draft
-            </Button>
+            </ButtonLink>
           </div>
         </div>
       </CardContent>
@@ -371,10 +366,10 @@ export function TemplatesPageContent() {
           </p>
         </div>
         <div className='flex flex-wrap gap-2'>
-          <Button variant='outline' nativeButton={false} render={<Link href='/drafts/new' />}>
+          <ButtonLink variant='outline' href='/drafts/new'>
             <FilePenLine className='mr-2 h-4 w-4' />
             Create Custom Draft
-          </Button>
+          </ButtonLink>
           {canManageTemplates && (
             <Button onClick={openCreateDialog}>
               <Plus className='mr-2 h-4 w-4' />

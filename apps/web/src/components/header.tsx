@@ -8,13 +8,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@lexigov/ui/components/breadcrumb';
-import { Button } from '@lexigov/ui/components/button';
 import { Separator } from '@lexigov/ui/components/separator';
 import { SidebarTrigger } from '@lexigov/ui/components/sidebar';
 import { FolderOpenDot, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment } from 'react';
+import { ButtonLink } from '@/components/ButtonLink';
 import { OrganizationSwitcher } from '@/components/organization-switcher';
 
 const routeLabels: Record<string, string> = {
@@ -93,20 +93,14 @@ export function Header() {
 
       <div className='flex items-center gap-3'>
         <OrganizationSwitcher />
-        <Button
-          variant='outline'
-          size='sm'
-          className='hidden lg:inline-flex'
-          nativeButton={false}
-          render={<Link href='/templates' />}
-        >
+        <ButtonLink variant='outline' size='sm' className='hidden lg:inline-flex' href='/templates'>
           <FolderOpenDot className='mr-2 h-4 w-4' />
           Templates
-        </Button>
-        <Button size='sm' className='hidden lg:inline-flex' nativeButton={false} render={<Link href='/ai' />}>
+        </ButtonLink>
+        <ButtonLink size='sm' className='hidden lg:inline-flex' href='/ai'>
           <Sparkles className='mr-2 h-4 w-4' />
           AI Draft
-        </Button>
+        </ButtonLink>
       </div>
     </header>
   );

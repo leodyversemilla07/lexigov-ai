@@ -1,11 +1,10 @@
 'use client';
 
 import { Badge } from '@lexigov/ui/components/badge';
-import { Button } from '@lexigov/ui/components/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@lexigov/ui/components/card';
 import { Skeleton } from '@lexigov/ui/components/skeleton';
 import { ArrowRight, CheckCircle, FileText, LayoutTemplate, Plus, Sparkles } from 'lucide-react';
-import Link from 'next/link';
+import { ButtonLink } from '@/components/ButtonLink';
 import { appendDraftScope, useDraftScope } from '@/hooks/useDraftScope';
 import { useApiQuery } from '@/lib/api-hooks';
 import type { ApiDraft, PaginatedResponse } from '@/types';
@@ -48,10 +47,10 @@ export default function DashboardPage() {
             {organization ? `Active workspace: ${organization.name}` : 'Active workspace: Personal'}
           </p>
         </div>
-        <Button nativeButton={false} render={<Link href='/drafts/new' />}>
+        <ButtonLink href='/drafts/new'>
           <Plus className='w-4 h-4 mr-2' />
           New Draft
-        </Button>
+        </ButtonLink>
       </div>
 
       {isLoading || isScopeLoading ? (
@@ -104,9 +103,9 @@ export default function DashboardPage() {
               <CardTitle>Recent Drafts</CardTitle>
               <CardDescription>Your latest ordinance drafts</CardDescription>
             </div>
-            <Button variant='ghost' size='sm' nativeButton={false} render={<Link href='/drafts' />}>
+            <ButtonLink variant='ghost' size='sm' href='/drafts'>
               View All <ArrowRight className='ml-1 h-4 w-4' />
-            </Button>
+            </ButtonLink>
           </CardHeader>
           <CardContent>
             {isLoading || isScopeLoading ? (
@@ -119,10 +118,10 @@ export default function DashboardPage() {
               <div className='text-center py-8'>
                 <FileText className='w-10 h-10 mx-auto text-muted mb-2' />
                 <p className='text-muted-foreground mb-4'>No drafts yet</p>
-                <Button nativeButton={false} render={<Link href='/ai' />}>
+                <ButtonLink href='/ai'>
                   <Sparkles className='w-4 h-4 mr-2' />
                   Create with AI
-                </Button>
+                </ButtonLink>
               </div>
             ) : (
               <div className='space-y-3'>
@@ -144,14 +143,9 @@ export default function DashboardPage() {
                     </div>
                     <div className='flex items-center gap-2 shrink-0'>
                       <Badge className={getStatusColor(draft.status)}>{draft.status}</Badge>
-                      <Button
-                        variant='ghost'
-                        size='sm'
-                        nativeButton={false}
-                        render={<Link href={`/drafts/${draft.id}`} />}
-                      >
+                      <ButtonLink variant='ghost' size='sm' href={`/drafts/${draft.id}`}>
                         Edit
-                      </Button>
+                      </ButtonLink>
                     </div>
                   </div>
                 ))}
@@ -167,33 +161,18 @@ export default function DashboardPage() {
               <CardDescription>Create and manage ordinance drafts</CardDescription>
             </CardHeader>
             <CardContent className='space-y-2'>
-              <Button
-                nativeButton={false}
-                render={<Link href='/ai' />}
-                className='w-full justify-start'
-                variant='outline'
-              >
+              <ButtonLink className='w-full justify-start' variant='outline' href='/ai'>
                 <Sparkles className='w-4 h-4 mr-2' />
                 Generate with AI
-              </Button>
-              <Button
-                nativeButton={false}
-                render={<Link href='/templates' />}
-                className='w-full justify-start'
-                variant='outline'
-              >
+              </ButtonLink>
+              <ButtonLink className='w-full justify-start' variant='outline' href='/templates'>
                 <LayoutTemplate className='w-4 h-4 mr-2' />
                 Browse Templates
-              </Button>
-              <Button
-                nativeButton={false}
-                render={<Link href='/compliance' />}
-                className='w-full justify-start'
-                variant='outline'
-              >
+              </ButtonLink>
+              <ButtonLink className='w-full justify-start' variant='outline' href='/compliance'>
                 <CheckCircle className='w-4 h-4 mr-2' />
                 Check Compliance
-              </Button>
+              </ButtonLink>
             </CardContent>
           </Card>
 

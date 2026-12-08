@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
+import { ButtonLink } from '@/components/ButtonLink';
 import { Pagination } from '@/components/pagination';
 import { useDebounce } from '@/hooks/use-debounce';
 import { appendDraftScope, useDraftScope } from '@/hooks/useDraftScope';
@@ -106,14 +107,14 @@ export default function DraftsPage() {
           </p>
         </div>
         <div className='flex gap-2'>
-          <Button variant='outline' nativeButton={false} render={<Link href='/ai' />}>
+          <ButtonLink variant='outline' href='/ai'>
             <Sparkles className='w-4 h-4 mr-2' />
             AI Generator
-          </Button>
-          <Button nativeButton={false} render={<Link href='/drafts/new' />}>
+          </ButtonLink>
+          <ButtonLink href='/drafts/new'>
             <Plus className='w-4 h-4 mr-2' />
             New Draft
-          </Button>
+          </ButtonLink>
         </div>
       </div>
 
@@ -214,14 +215,14 @@ export default function DraftsPage() {
               </p>
               {!searchQuery && statusFilter === 'ALL' && typeFilter === 'ALL' && (
                 <div className='flex justify-center gap-4'>
-                  <Button nativeButton={false} render={<Link href='/ai' />}>
+                  <ButtonLink href='/ai'>
                     <Sparkles className='w-4 h-4 mr-2' />
                     Create with AI
-                  </Button>
-                  <Button variant='outline' nativeButton={false} render={<Link href='/drafts/new' />}>
+                  </ButtonLink>
+                  <ButtonLink variant='outline' href='/drafts/new'>
                     <Plus className='w-4 h-4 mr-2' />
                     Create Manually
-                  </Button>
+                  </ButtonLink>
                 </div>
               )}
             </div>
@@ -266,15 +267,10 @@ export default function DraftsPage() {
                       <Badge className={getStatusColor(draft.status)}>{draft.status}</Badge>
 
                       <div className='flex items-center gap-1'>
-                        <Button
-                          variant='ghost'
-                          size='sm'
-                          nativeButton={false}
-                          render={<Link href={`/drafts/${draft.id}`} />}
-                        >
+                        <ButtonLink variant='ghost' size='sm' href={`/drafts/${draft.id}`}>
                           {draft.canEdit === false ? 'View' : 'Edit'}
                           <ArrowRight className='ml-1 h-3 w-3' />
-                        </Button>
+                        </ButtonLink>
 
                         <DropdownMenu>
                           <DropdownMenuTrigger

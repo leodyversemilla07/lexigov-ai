@@ -18,10 +18,10 @@ import {
   ScrollText,
   ShieldAlert,
 } from 'lucide-react';
-import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { ButtonLink } from '@/components/ButtonLink';
 import { useAllDrafts } from '@/hooks/useAllDrafts';
 import { useDraftScope } from '@/hooks/useDraftScope';
 import { api } from '@/lib/api-client';
@@ -532,16 +532,10 @@ export function ExportPageContent() {
                   <Badge variant='secondary'>{selectedDraft.status}</Badge>
                 </div>
                 <div className='pt-2'>
-                  <Button
-                    variant='outline'
-                    size='sm'
-                    className='w-full'
-                    nativeButton={false}
-                    render={<Link href={`/drafts/${selectedDraft.id}`} />}
-                  >
+                  <ButtonLink variant='outline' size='sm' className='w-full' href={`/drafts/${selectedDraft.id}`}>
                     View Draft
                     <ChevronRight className='ml-1 h-4 w-4' />
-                  </Button>
+                  </ButtonLink>
                 </div>
               </CardContent>
             </Card>

@@ -1,9 +1,8 @@
 'use client';
 
-import { Button } from '@lexigov/ui/components/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@lexigov/ui/components/card';
 import { FileQuestion, Home } from 'lucide-react';
-import Link from 'next/link';
+import { ButtonLink } from '@/components/ButtonLink';
 
 export default function NotFoundPage() {
   return (
@@ -17,10 +16,10 @@ export default function NotFoundPage() {
           <CardDescription>The page you&apos;re looking for doesn&apos;t exist or has been moved.</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button nativeButton={false} render={<Link href='/dashboard' />}>
+          <ButtonLink href='/dashboard'>
             <Home className='mr-2 size-4' />
             Back to Dashboard
-          </Button>
+          </ButtonLink>
         </CardContent>
       </Card>
     </div>

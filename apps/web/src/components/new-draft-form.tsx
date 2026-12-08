@@ -16,11 +16,11 @@ import { Input } from '@lexigov/ui/components/input';
 import { Label } from '@lexigov/ui/components/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@lexigov/ui/components/select';
 import { Textarea } from '@lexigov/ui/components/textarea';
-import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { toast } from 'sonner';
+import { ButtonLink } from '@/components/ButtonLink';
 import { useZodForm } from '@/hooks/use-zod-form';
 import { useDraftScope } from '@/hooks/useDraftScope';
 import { api } from '@/lib/api-client';
@@ -220,9 +220,9 @@ export function DraftComposerForm({ wrapped = true, submitLabel = 'Create Draft'
       </div>
 
       <div className='flex items-center justify-end gap-4 pt-4'>
-        <Button variant='outline' nativeButton={false} render={<Link href='/drafts' />}>
+        <ButtonLink variant='outline' href='/drafts'>
           Cancel
-        </Button>
+        </ButtonLink>
         <Button type='submit' disabled={isSubmitting || isScopeLoading}>
           {isSubmitting ? 'Creating...' : submitLabel}
         </Button>

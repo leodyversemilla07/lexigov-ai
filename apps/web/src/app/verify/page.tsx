@@ -1,6 +1,6 @@
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@lexigov/ui';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@lexigov/ui';
 import { ShieldAlert } from 'lucide-react';
-import Link from 'next/link';
+import { ButtonLink } from '@/components/ButtonLink';
 
 /** Fail closed until an authoritative, versioned publication registry is implemented. */
 export default function VerifyOrdinancePage() {
@@ -23,9 +23,9 @@ export default function VerifyOrdinancePage() {
             Contact the issuing LGU or Secretary to the Sanggunian and request the official record before relying on a
             document. LexiGov exports are working drafts that require authorized review.
           </p>
-          <Button variant='outline' nativeButton={false} render={<Link href='/' />}>
+          <ButtonLink variant='outline' href='/'>
             Return to LexiGov
-          </Button>
+          </ButtonLink>
         </CardContent>
       </Card>
     </main>

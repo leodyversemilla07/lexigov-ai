@@ -6,9 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@lexi
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@lexigov/ui/components/select';
 import { Skeleton } from '@lexigov/ui/components/skeleton';
 import { ArrowLeftRight, FileCheck, GitCompareArrows } from 'lucide-react';
-import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
+import { ButtonLink } from '@/components/ButtonLink';
 import { useAllDrafts } from '@/hooks/useAllDrafts';
 import { useDraftScope } from '@/hooks/useDraftScope';
 import { useApiQuery } from '@/lib/api-hooks';
@@ -314,15 +314,10 @@ function ComparePageContent() {
                       Removed lines are highlighted on the left. Added lines are highlighted on the right.
                     </CardDescription>
                   </div>
-                  <Button
-                    variant='outline'
-                    size='sm'
-                    nativeButton={false}
-                    render={<Link href={`/drafts/${selectedDraftId}`} />}
-                  >
+                  <ButtonLink variant='outline' size='sm' href={`/drafts/${selectedDraftId}`}>
                     <ArrowLeftRight className='mr-2 h-4 w-4' />
                     Open Draft
-                  </Button>
+                  </ButtonLink>
                 </CardHeader>
                 <CardContent>
                   <div className='overflow-x-auto rounded-lg border'>

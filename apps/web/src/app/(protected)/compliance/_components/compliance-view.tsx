@@ -7,10 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@lexi
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@lexigov/ui/components/select';
 import { Skeleton } from '@lexigov/ui/components/skeleton';
 import { AlertTriangle, CheckCircle, FileText, Loader2, RefreshCw, Scale, Shield, XCircle } from 'lucide-react';
-import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { ButtonLink } from '@/components/ButtonLink';
 import { useAllDrafts } from '@/hooks/useAllDrafts';
 import { useDraftScope } from '@/hooks/useDraftScope';
 import { api } from '@/lib/api-client';
@@ -143,15 +143,9 @@ export function CompliancePageContent() {
                 <div className='text-center py-4'>
                   <FileText className='h-8 w-8 mx-auto text-muted mb-2' />
                   <p className='text-sm text-muted-foreground'>No drafts found</p>
-                  <Button
-                    variant='outline'
-                    size='sm'
-                    className='mt-2'
-                    nativeButton={false}
-                    render={<Link href='/drafts/new' />}
-                  >
+                  <ButtonLink variant='outline' size='sm' className='mt-2' href='/drafts/new'>
                     Create Draft
-                  </Button>
+                  </ButtonLink>
                 </div>
               ) : (
                 <Select

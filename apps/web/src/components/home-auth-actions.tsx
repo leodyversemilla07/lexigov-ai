@@ -1,8 +1,7 @@
 'use client';
 
-import { Button } from '@lexigov/ui/components/button';
 import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+import { ButtonLink } from '@/components/ButtonLink';
 import { useSession } from '@/lib/auth-client';
 
 function AuthAwareActions({ signedOut, signedIn }: { signedOut: React.ReactNode; signedIn: React.ReactNode }) {
@@ -15,19 +14,13 @@ export function HomeNavActions() {
     <AuthAwareActions
       signedOut={
         <>
-          <Button variant='ghost' nativeButton={false} render={<Link href='/sign-in' />}>
+          <ButtonLink variant='ghost' href='/sign-in'>
             Sign In
-          </Button>
-          <Button nativeButton={false} render={<Link href='/sign-up' />}>
-            Get Started
-          </Button>
+          </ButtonLink>
+          <ButtonLink href='/sign-up'>Get Started</ButtonLink>
         </>
       }
-      signedIn={
-        <Button nativeButton={false} render={<Link href='/dashboard' />}>
-          Dashboard
-        </Button>
-      }
+      signedIn={<ButtonLink href='/dashboard'>Dashboard</ButtonLink>}
     />
   );
 }
@@ -37,20 +30,20 @@ export function HomeHeroActions() {
     <AuthAwareActions
       signedOut={
         <>
-          <Button size='lg' nativeButton={false} render={<Link href='/sign-up' />}>
+          <ButtonLink size='lg' href='/sign-up'>
             Start Drafting
             <ArrowRight className='w-5 h-5 ml-2' />
-          </Button>
-          <Button size='lg' variant='outline' nativeButton={false} render={<Link href='/sign-in' />}>
+          </ButtonLink>
+          <ButtonLink size='lg' variant='outline' href='/sign-in'>
             Sign In
-          </Button>
+          </ButtonLink>
         </>
       }
       signedIn={
-        <Button size='lg' nativeButton={false} render={<Link href='/dashboard' />}>
+        <ButtonLink size='lg' href='/dashboard'>
           Go to Dashboard
           <ArrowRight className='w-5 h-5 ml-2' />
-        </Button>
+        </ButtonLink>
       }
     />
   );
@@ -60,16 +53,16 @@ export function HomeCtaActions() {
   return (
     <AuthAwareActions
       signedOut={
-        <Button size='lg' variant='secondary' nativeButton={false} render={<Link href='/sign-up' />}>
+        <ButtonLink size='lg' variant='secondary' href='/sign-up'>
           Get Started Free
           <ArrowRight className='w-5 h-5 ml-2' />
-        </Button>
+        </ButtonLink>
       }
       signedIn={
-        <Button size='lg' variant='secondary' nativeButton={false} render={<Link href='/dashboard' />}>
+        <ButtonLink size='lg' variant='secondary' href='/dashboard'>
           Go to Dashboard
           <ArrowRight className='w-5 h-5 ml-2' />
-        </Button>
+        </ButtonLink>
       }
     />
   );

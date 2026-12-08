@@ -6,19 +6,20 @@
 
 - `packages/ui/src/components/button.tsx:1` — retained the existing variants, sizes and slots; replaced Slot composition with the primitive's `render` API.
 - `packages/ui/package.json` and `pnpm-lock.yaml` — installed Base UI alongside Radix for the migration.
-- `apps/web/src/app/(protected)/compare/page.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/app/(protected)/compliance/_components/compliance-view.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/app/(protected)/dashboard/page.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/app/(protected)/drafts/[id]/page.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/app/(protected)/drafts/[id]/preview/page.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/app/(protected)/drafts/page.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/app/(protected)/export/_components/export-manager.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/app/(protected)/templates/_components/templates-list.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/app/not-found.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/app/verify/page.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/components/header.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/components/home-auth-actions.tsx` — migrated button links to `render` with `nativeButton={false}`.
-- `apps/web/src/components/new-draft-form.tsx` — migrated button links to `render` with `nativeButton={false}`.
+- `apps/web/src/components/ButtonLink.tsx` — style native Next.js anchors with the same variants, without Base UI button semantics.
+- `apps/web/src/app/(protected)/compare/page.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/app/(protected)/compliance/_components/compliance-view.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/app/(protected)/dashboard/page.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/app/(protected)/drafts/[id]/page.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/app/(protected)/drafts/[id]/preview/page.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/app/(protected)/drafts/page.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/app/(protected)/export/_components/export-manager.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/app/(protected)/templates/_components/templates-list.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/app/not-found.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/app/verify/page.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/components/header.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/components/home-auth-actions.tsx` — use `ButtonLink` for navigation.
+- `apps/web/src/components/new-draft-form.tsx` — use `ButtonLink` for navigation.
 
 The button wrapper has no remaining Radix import.
 

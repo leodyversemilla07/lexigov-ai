@@ -20,10 +20,10 @@ import { Input } from '@lexigov/ui/components/input';
 import { Label } from '@lexigov/ui/components/label';
 import { Skeleton } from '@lexigov/ui/components/skeleton';
 import { ArrowLeft, CheckCircle, Download, FileText, Loader2, Save, Shield, Sparkles, Users } from 'lucide-react';
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { ButtonLink } from '@/components/ButtonLink';
 import { ApiError, api } from '@/lib/api-client';
 import { useApiQuery } from '@/lib/api-hooks';
 import { useSession } from '@/lib/auth-client';
@@ -244,23 +244,17 @@ export default function DraftEditorPage() {
     return (
       <div className='space-y-6'>
         <div className='flex items-center gap-4'>
-          <Button
-            variant='ghost'
-            size='icon'
-            nativeButton={false}
-            render={<Link href='/drafts' />}
-            aria-label='Back to drafts'
-          >
+          <ButtonLink variant='ghost' size='icon' aria-label='Back to drafts' href='/drafts'>
             <ArrowLeft className='h-4 w-4' />
-          </Button>
+          </ButtonLink>
           <h1 className='text-3xl font-bold tracking-tight'>Draft Not Found</h1>
         </div>
         <Card className='rounded-3xl'>
           <CardContent className='py-12 text-center'>
             <p className='text-muted-foreground'>This draft does not exist or you do not have access.</p>
-            <Button className='mt-4' nativeButton={false} render={<Link href='/drafts' />}>
+            <ButtonLink className='mt-4' href='/drafts'>
               Back to Drafts
-            </Button>
+            </ButtonLink>
           </CardContent>
         </Card>
       </div>
@@ -343,10 +337,10 @@ export default function DraftEditorPage() {
               <Download className='mr-2 h-4 w-4 text-primary' />
               Draft Export
             </Button>
-            <Button variant='outline' nativeButton={false} render={<Link href={`/drafts/${draftId}/preview`} />}>
+            <ButtonLink variant='outline' href={`/drafts/${draftId}/preview`}>
               <FileText className='mr-2 h-4 w-4' />
               Preview
-            </Button>
+            </ButtonLink>
             <Button onClick={handleSave} disabled={isSaving || isReadOnly}>
               {isSaving ? (
                 <>
